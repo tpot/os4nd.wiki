@@ -1,1 +1,1 @@
-asdf
+Configuring the networking is probably the most difficult part of OpenStack to understand as it's possible to create very complicated networking topologies. 
