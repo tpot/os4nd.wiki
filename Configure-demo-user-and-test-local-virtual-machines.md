@@ -36,6 +36,8 @@ We're still only testing locally, but to test inter-VM connectivity we need to c
     $ neutron net-create demo-net
     $ neutron subnet-create demo-net 10.0.0.0/24 --name demo-subnet --allocation-pool start=10.0.0.2,end=10.0.0.254
 
+Take a note of the UUID value that is produced by the `net-create` command above as we will need it when creating virtual machines.  Use the `neutron net-list` command to show it again.
+
 To enable ssh logins without a password, create a ssh key pair and add it to the server:
 
     $ ssh-keygen -f ~/.ssh/id_rsa_demo
@@ -61,15 +63,55 @@ Now we're ready to create our first virtual machines.  OpenStack comes pre-loade
     | 5  | m1.xlarge | 16384     | 160  | 0         |      | 8     | 1.0         | True      |
     +----+-----------+-----------+------+-----------+------+-------+-------------+-----------+
     
-    $ nova boot test1 --flavor 1 --image cirros --key-name demo-key
-    $ nova boot test2 --flavor 1 --image cirros --key-name demo-key
+    $ nova boot test1 --flavor 1 --image cirros --key-name demo-key --nic net-id=DEMO_SUBNET_ID
+    $ nova boot test2 --flavor 1 --image cirros --key-name demo-key --nic net-id=DEMO_SUBNET_ID
 
-Since we have no external network we will need to log in via VNC.
+Since we have no external network we will need to log in via VNC.  Use a web browser to access the console via the URL produced by the `get-vnc-console` commands below: 
 
     $ nova get-vnc-console test1 novnc
     $ nova get-vnc-console test2 novnc
 
 The username and password for the Cirros image are shown on the console when the boot process completes, but for reference they are `cirros` and `cubswin:)` respectively.
+
+Each virtual machine should be able to ping the other from the console.  You will need to find out the IP addresses of the virtual machines using the `nova show` command.  (Some properties have been removed from the following text for brevity).
+
+    $ nova show test1
+    +--------------------------------------+----------------------------------------------------------+
+    | Property                             | Value                                                    |
+    +--------------------------------------+----------------------------------------------------------+
+    | created                              | 2015-01-01T23:43:11Z                                     |
+    | demo-net network                     | 10.0.0.11                                                |
+    | flavor                               | m1.tiny (1)                                              |
+    | id                                   | 59d8cf15-a0de-4bd9-baf0-a9df474e4f65                     |
+    | image                                | cirros (95bf5dcb-e599-4cfc-a1ab-254b48e1a987)            |
+    | key_name                             | z400                                                     |
+    | name                                 | test1                                                    |
+    | security_groups                      | default                                                  |
+    | status                               | ACTIVE                                                   |
+    | tenant_id                            | 4ca67d8f22a5409a929b8115de2eb070                         |
+    | updated                              | 2015-01-01T23:43:16Z                                     |
+    | user_id                              | bf6760ff5dd54bd490de1de5540eadad                         |
+    +--------------------------------------+----------------------------------------------------------+
+
+    $ nova show test2
+    +--------------------------------------+----------------------------------------------------------+
+    | Property                             | Value                                                    |
+    +--------------------------------------+----------------------------------------------------------+
+    | created                              | 2015-01-01T23:43:18Z                                     |
+    | demo-net network                     | 10.0.0.12                                                |
+    | flavor                               | m1.tiny (1)                                              |
+    | id                                   | 6feb279d-a38d-4fb3-b20d-3038ffbb47ba                     |
+    | image                                | cirros (95bf5dcb-e599-4cfc-a1ab-254b48e1a987)            |
+    | key_name                             | z400                                                     |
+    | name                                 | test2                                                    |
+    | security_groups                      | default                                                  |
+    | status                               | ACTIVE                                                   |
+    | tenant_id                            | 4ca67d8f22a5409a929b8115de2eb070                         |
+    | updated                              | 2015-01-01T23:43:24Z                                     |
+    | user_id                              | bf6760ff5dd54bd490de1de5540eadad                         |
+    +--------------------------------------+----------------------------------------------------------+
+
+
 
 ***
 
