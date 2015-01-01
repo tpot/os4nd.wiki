@@ -27,3 +27,6 @@ Finally, we will need to install a more recent kernel.  In particular a particul
 A reboot at this point is required to activate the new kernel.
 
     $ sudo reboot
+
+***
+Next step: [Installing OpenStack Icehouse using Chef](https://github.com/tpot/os4nd/wiki/Installing-OpenStack-Icehouse-using-Chef)
