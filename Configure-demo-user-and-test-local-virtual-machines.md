@@ -36,11 +36,13 @@ We're still only testing locally, but to test inter-VM connectivity we need to c
     $ neutron net-create demo-net
     $ neutron subnet-create demo-net 10.0.0.0/24 --name demo-subnet --allocation-pool start=10.0.0.2,end=10.0.0.254
 
-Now we're ready to create our first virtual machines.  OpenStack comes pre-loaded with a minimal version of Linux  that we will use for the moment.  Create a virtual machine using cirros:
+To enable ssh logins without a password, create a ssh key pair and add it to the server:
 
     $ ssh-keygen -f ~/.ssh/id_rsa_demo
     $ nova keypair-add --pub-key ~/.ssh/id_rsa_demo.pub demo-key
-    
+
+Now we're ready to create our first virtual machines.  OpenStack comes pre-loaded with a minimal version of Linux  that we will use for the moment.  Create a virtual machine using cirros:
+
     $ nova image-list
     +--------------------------------------+--------+--------+--------+
     | ID                                   | Name   | Status | Server |
@@ -67,3 +69,9 @@ Since we have no external network we will need to log in via VNC.
     $ nova get-vnc-console test1 novnc
     $ nova get-vnc-console test2 novnc
 
+The username and password for the Cirros image are shown on the console when the boot process completes, but for reference they are `cirros` and `cubswin:)` respectively.
+
+***
+
+Next step: []()
+Previous step: [Installing OpenStack using Chef](https://github.com/tpot/os4nd/wiki/Installing-OpenStack-Icehouse-using-Chef)
