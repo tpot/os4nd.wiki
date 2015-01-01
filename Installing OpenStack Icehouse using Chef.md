@@ -41,7 +41,9 @@ Let's download an environment-specific configuration file for our single-node in
     }
     __EOF__
 
-The IP address in the endpoints dictionary at the end of the file needs to be replaced with the IP address of your server, or use `127.0.0.1` if you only plan to access your server locally.  Note that the OpenStack web interface will not be available if localhost is specified as the endpoint host.
+The IP address in the endpoints dictionary at the end of the file needs to be replaced with the IP address of your server, or use `127.0.0.1` if you only plan to access your server locally.  Note that the OpenStack web interface will not be available if localhost is specified as the endpoint host.  This configuration file is also available as a [Gist](https://gist.github.com/tpot/62a4a1fe80c9efdadc05).
+
+If you are installing OpenStack onto a virtual machine instead of a physical host, a slight tweak to not use KVM is required.  See this [Gist](https://gist.github.com/tpot/91f0ecb1ddfad109fd05) for details.  This configuration is effectively running qemu inside KVM which can be a bit slow, and is really only suitable for demonstration purposes.
 
 Finally run the Chef client program to install OpenStack on the node.  We're specifying the Chef environment downloaded in the previous paragraph to install in a virtual machine host and have an all-in-one installation, that is every service required for OpenStack compute-as-a-service on a single server.  This command may take 10-15 minutes to complete depending on disk and network speed.
 
