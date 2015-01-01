@@ -117,5 +117,5 @@ Log in using the VNC console and test network connectivity:
 
 ***
 
-Next step: []()
+Next step: [Configure external networking](https://github.com/tpot/os4nd/wiki/Configure-external-networking)
 Previous step: [Installing OpenStack using Chef](https://github.com/tpot/os4nd/wiki/Installing-OpenStack-Icehouse-using-Chef)
