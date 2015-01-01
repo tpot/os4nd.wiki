@@ -111,7 +111,9 @@ Each virtual machine should be able to ping the other from the console.  You wil
     | user_id                              | bf6760ff5dd54bd490de1de5540eadad                         |
     +--------------------------------------+----------------------------------------------------------+
 
+Log in using the VNC console and test network connectivity:
 
+![Ping test between virtual machines](https://raw.githubusercontent.com/tpot/os4nd/master/images/ping-test.png)
 
 ***
 
