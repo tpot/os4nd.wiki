@@ -6,7 +6,7 @@ First start by installing the Chef development kit.  Go to https://downloads.get
     $ wget http://opscode-omnibus-packages.s3.amazonaws.com/ubuntu/12.04/x86_64/chefdk_0.3.2-1_amd64.deb
     $ sudo dpkg -i chefdk_0.3.2-1_amd64.deb
 
-checking out the stable/icehouse branch of the top-level Stackforge cookbook:
+Secondly checkg out the stable/icehouse branch of the top-level Stackforge cookbook:
 
     $ sudo apt-get install git -y
     $ git clone -b stable/icehouse https://github.com/stackforge/openstack-chef-repo
@@ -15,8 +15,6 @@ checking out the stable/icehouse branch of the top-level Stackforge cookbook:
 Download all the dependent cookbooks referenced by the top-level Stackforge cookbook.  This will create a cookbooks subdirectory with a self-contained set of cookbooks for installing OpenStack Icehouse:
 
     $ berks vendor cookbooks
-
-(Running inside a docker container may not have your locale configured correctly and you may hit a Chef bug.  In the case of Docker, run `apt-get install language-pack-en-base` and `export LC_ALL=en_US.UTF-8` in your environment).
 
 Let's download an environment-specific configuration file for our single-node installation and store it locally:
 
@@ -27,3 +25,8 @@ Let's download an environment-specific configuration file for our single-node in
 Finally run the Chef client program to install OpenStack on the node.  We're specifying the Chef environment downloaded in the previous paragraph to install in a virtual machine host and have an all-in-one installation, that is every service required for OpenStack compute-as-a-service on a single server.  This command may take 10-15 minutes to complete depending on disk and network speed.
 
     $ sudo chef-client -z -E allinone-physical-host -o 'role[allinone-compute]'
+
+***
+
+Previous step: [Provisioning a base server](https://github.com/tpot/os4nd/wiki/Provisioning-a-base-server)<br>
+Next step: []()
