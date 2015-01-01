@@ -29,4 +29,4 @@ Finally run the Chef client program to install OpenStack on the node.  We're spe
 ***
 
 Previous step: [Provisioning a base server](https://github.com/tpot/os4nd/wiki/Provisioning-a-base-server)<br>
-Next step: []()
+Next step: [Local testing](https://github.com/tpot/os4nd/wiki/Configure-demo-user-and-test-local-virtual-machines)
