@@ -8,7 +8,7 @@ The external network is a record inside OpenStack of an existing physical networ
 <tr><td>Network</td><td>192.168.1.0/24 (254 IP addresses)</td></tr>
 <tr><td>Gateway</td><td>192.168.1.1</td></tr>
 <tr><td>Nameserver</td><td>192.168.1.1</td></tr>
-<tr><td>DHCP</td><td>192.168.1.2 - 192.168.254</td></tr>
+<tr><td>DHCP</td><td>Enabled, 192.168.1.2 - 192.168.254</td></tr>
 </table>
 
 We will be using this configuration as an example for this section.  Note that the commands executed here should be done as the administrator user, not the demo user unless mentioned otherwise.
@@ -56,9 +56,23 @@ Link up one side of the router to the external network.  The arguments to the `n
     $ neutron router-gateway-set 023fc0a6-9f8c-4354-8ea2-2a8a63038eff 2b4f74cd-5342-45f1-a10e-a23293f8e0b0
     Set gateway for router 023fc0a6-9f8c-4354-8ea2-2a8a63038eff
 
+Link the other side of the router to the demo tenant's subnet `demo-subnet` (not the tenant's network `demo-net`).  The format for this command is `neutron router-interface-add` followed by the router ID, then the subnet ID.
+
+    $ neutron subnet-list
+    +--------------------------------------+-------------+----------------+----------------------------------------------------+
+    | id                                   | name        | cidr           | allocation_pools                                   |
+    +--------------------------------------+-------------+----------------+----------------------------------------------------+
+    | 50f762d5-f42a-44c3-9cb6-72674b81aff6 | public      | 192.168.1.0/24 | {"start": "192.168.1.128", "end": "192.168.1.254"} |
+    | acd01bcb-f435-4ef5-a5e1-6b7bdb518a16 | demo-subnet | 10.0.0.0/24    | {"start": "10.0.0.2", "end": "10.0.0.254"}         |
+    +--------------------------------------+-------------+----------------+----------------------------------------------------+
+
+    $ neutron router-interface-add 023fc0a6-9f8c-4354-8ea2-2a8a63038eff acd01bcb-f435-4ef5-a5e1-6b7bdb518a16
 
 ## Testing external connectivity for the VMs
 
+By creating an external network, a router and connecting them to the demo tenant's network, we should have a path to the Internet and back for our virtual machines.  Log in to one of the VMs and test external connectivity.
+
+![External ping test](https://raw.githubusercontent.com/tpot/os4nd/master/images/external-ping-test.png)
 
 ***
 
