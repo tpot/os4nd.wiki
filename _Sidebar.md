@@ -4,3 +4,4 @@ Install Instructions
 2. [Installing OpenStack using Chef](https://github.com/tpot/os4nd/wiki/Installing-OpenStack-Icehouse-using-Chef)
 3. [Local testing](https://github.com/tpot/os4nd/wiki/Configure-demo-user-and-test-local-virtual-machines)
 4. [Configure external networking](https://github.com/tpot/os4nd/wiki/Configure-external-networking)
+5. [Configure and test floating IP addresses](https://github.com/tpot/os4nd/wiki/Configure-and-test-floating-IP-addresses)
