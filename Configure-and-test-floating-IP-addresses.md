@@ -16,7 +16,7 @@ Let's delete and recreate `public-subnet` but with an allocation pool.
 
 To assign a floating IP to a VM we first need to allocate one from the pool:
 
-$ neutron floatingip-create public
+    $ neutron floatingip-create public
     Created a new floatingip:
     +---------------------+--------------------------------------+
     | Field               | Value                                |
