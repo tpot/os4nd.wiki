@@ -4,11 +4,13 @@ This step requires some modification to the DHCP server of your home router, or 
 
 When we created the subnet on our external network in the previous section we didn't specify an allocation pool.  Unfortunately in the Icehouse release of OpenStack, we can't modify the allocation pools after a subnet has been created.  This feature is available in the next release, Juno but hasn't been back ported to Icehouse.
 
-$ source env-demo.sh
-$ neutron router-gateway-clear demo-router
-$ source env-admin.sh
-$ neutron subnet-delete public-subnet
-$ neutron subnet-create --name public-subnet --allocation-pool start=192.168.1.128,end=192.168.1.254 public-net 192.168.1.0/24 --disable-dhcp
+Let's delete and recreate `public-subnet` but with an allocation pool.
+
+    $ source env-admin.sh
+    $ neutron subnet-delete public-subnet
+    $ neutron subnet-create --name public-subnet --allocation-pool start=192.168.1.128,end=192.168.1.254 public-net 192.168.1.0/24 --disable-dhcp
+
+
 
 ***
 
