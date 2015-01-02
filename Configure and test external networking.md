@@ -77,4 +77,4 @@ By creating an external network, a router and connecting them to the demo tenant
 ***
 
 Previous step: [Configure demo user and test VMs](https://github.com/tpot/os4nd/wiki/Configure-demo-user-and-test-local-virtual-machines)<br>
-Next step: []()
+Next step: [Configure and test floating IP addresses](https://github.com/tpot/os4nd/wiki/Configure-and-test-floating-IP-addresses)
