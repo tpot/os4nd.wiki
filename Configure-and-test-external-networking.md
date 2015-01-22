@@ -1,6 +1,6 @@
 There are two parts to getting external networking going - creating an external network, and then creating a router to forward packets between the tenant network and the external network.  
 
-## Creating an external network
+# Creating an external network
 
 The external network is a record inside OpenStack of an existing physical network.  If you are installing an OpenStack server at home, your home router might be configured to be a class C network, perhaps in the 192.168.0.0 - 192.168.255.255 range.  Here's the configuration of my router at home:
 
@@ -25,7 +25,7 @@ Create a Layer 3 network that represents a slice of our external home network.
 
 Note that we must turn off DHCP for this network as there is already a DHCP server running.
 
-## Creating a router
+# Creating a router
 
 Now that we have created an external network, we need to link it to the tenant network created by the demo user.  These commands should be executed as the demo user:
 
@@ -68,7 +68,7 @@ Link the other side of the router to the demo tenant's subnet `demo-subnet` (not
 
     $ neutron router-interface-add 023fc0a6-9f8c-4354-8ea2-2a8a63038eff acd01bcb-f435-4ef5-a5e1-6b7bdb518a16
 
-## Testing external connectivity for the VMs
+# Testing external connectivity for the VMs
 
 By creating an external network, a router and connecting them to the demo tenant's network, we should have a path to the Internet and back for our virtual machines.  Log in to one of the VMs and test external connectivity.
 
