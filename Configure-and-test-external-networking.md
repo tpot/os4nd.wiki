@@ -17,8 +17,8 @@ Chef has installed OpenStack and part of the network required to route packets b
 
 Firstly we must create an Open vSwitch switch for data to be routed to the external network, and then hook up eth0 to the 
 
-    $ sudo of-vsctl add-br br-ex
-    $ sudo os-vsctl add-port br-ex eth0
+    $ sudo ovs-vsctl add-br br-ex
+    $ sudo ovs-vsctl add-port br-ex eth0
 
 The first command creates a new virtual switch, and the second connects the eth0 interface to a virtual port on the switch.  Note that the second command needs to be performed on a console, as it will bring down networking on the host.  If you like, you can run the following commands to disable the layer 3 address on eth0 and instead move it onto the internal port for the virtual switch.  The internal port is created automatically by Open vSwitch and is confusingly named br-ex.  If you execute the following commands in a single bash command, or from a script you can avoid having to access the console.
 
