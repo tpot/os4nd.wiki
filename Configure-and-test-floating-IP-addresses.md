@@ -1,4 +1,4 @@
-## Create floating IP address pool
+# Create floating IP address pool
 
 Having access to the Internet for our virtual machines makes them much more useful, but allowing incoming connections is even more handy.  In OpenStack we can achieve this by creating a pool of IP addresses on the external network and mapping them to virtual machines.
 
@@ -10,9 +10,11 @@ Let's delete and recreate `public-subnet` but with an allocation pool.
 
     $ source env-admin.sh
     $ neutron subnet-delete public-subnet
-    $ neutron subnet-create --name public-subnet --allocation-pool start=192.168.1.128,end=192.168.1.254 public-net 192.168.1.0/24 --disable-dhcp
+    $ neutron subnet-create --name public-subnet \
+        --allocation-pool start=192.168.1.128,end=192.168.1.254 \
+        public-net 192.168.1.0/24 --disable-dhcp
 
-## Assign floating IP address to a VM
+# Assign floating IP address to a VM
 
 To assign a floating IP to a VM we first need to allocate one from the pool:
 
@@ -45,7 +47,7 @@ Note that the IP address on the port with IP address `10.0.0.13` is the IP addre
 
     $ neutron floatingip-associate 6b5563d8-e8b9-4ad5-be1c-50d6eb164ebe  6831a861-f097-44da-926e-2b927abfea55
 
-## Test floating IP addresses
+# Test floating IP addresses
 
 Test the floating IP address from the host, or somewhere else on the network:
 
