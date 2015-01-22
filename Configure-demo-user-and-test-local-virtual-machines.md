@@ -1,3 +1,5 @@
+# Create credentials and guest account
+
 We now have a basic but functional OpenStack installation.  We can test things out by creating a few test virtual machines and verifying that they basically work.
 
 First let's set some credentials to access OpenStack as an Administrator and get started.
@@ -31,10 +33,13 @@ Source these credentials so we are acting as the demo user and not admin:
 
     $ source env-demo.sh
 
+# Create networking for guest user
+
 We're still only testing locally, but to test inter-VM connectivity we need to create a network and a subnet that's private to our demonstration tenant:
 
     $ neutron net-create demo-net
-    $ neutron subnet-create demo-net 10.0.0.0/24 --name demo-subnet --allocation-pool start=10.0.0.2,end=10.0.0.254
+    $ neutron subnet-create demo-net 10.0.0.0/24 --name demo-subnet \
+        --allocation-pool start=10.0.0.2,end=10.0.0.254
 
 Take a note of the UUID value that is produced by the `net-create` command above as we will need it when creating virtual machines.  Use the `neutron net-list` command to show it again.
 
@@ -42,6 +47,8 @@ To enable ssh logins without a password, create a ssh key pair and add it to the
 
     $ ssh-keygen -f ~/.ssh/id_rsa_demo
     $ nova keypair-add --pub-key ~/.ssh/id_rsa_demo.pub demo-key
+
+# Test VM creation
 
 Now we're ready to create our first virtual machines.  OpenStack comes pre-loaded with a minimal version of Linux  that we will use for the moment.  Create a virtual machine using cirros:
 
