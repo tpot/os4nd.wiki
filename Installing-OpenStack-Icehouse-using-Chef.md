@@ -22,7 +22,7 @@ Download all the dependent cookbooks referenced by the top-level Stackforge cook
 
 Let's download an environment-specific configuration file for our single-node installation and store it locally:
 
-    $ cat > environments/allinone-physical-host.json
+    $ cat > environments/allinone-physical-host.json << __EOF__
     {
       "name": "allinone-physical-host",
       "override_attributes": {
