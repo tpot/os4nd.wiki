@@ -1,8 +1,6 @@
-There are two parts to getting external networking going - creating an external network, and then creating a router to forward packets between the tenant network and the external network.  
+# Configuration review
 
-# Creating an external network
-
-The external network is a record inside OpenStack of an existing physical network.  If you are installing an OpenStack server at home, your home router might be configured to be a class C network, perhaps in the 192.168.0.0 - 192.168.255.255 range.  Here's the configuration of my router at home:
+If you are installing an OpenStack server at home, your home router might be configured to be a class C network, perhaps in the 192.168.0.0 - 192.168.255.255 range.  Here's the configuration of my router at home:
 
 <table>
 <tr><td>Network</td><td>192.168.1.0/24 (254 IP addresses)</td></tr>
@@ -13,7 +11,42 @@ The external network is a record inside OpenStack of an existing physical networ
 
 We will be using this configuration as an example for this section.  Note that the commands executed here should be done as the administrator user, not the demo user unless mentioned otherwise.
 
-Create a Layer 2 network that represents our external home network.  The `--shared` option means that any tenant can create a port on this network.  The `--router:external=True` means that this network is part of a physical network, and thus exists outside of OpenStack.
+# Configure host networking
+
+Chef has installed OpenStack and part of the network required to route packets between virtual machines and the external networking.  We need to perform two operations to complete the networking setup.
+
+Firstly we must create an Open vSwitch switch for data to be routed to the external network, and then hook up eth0 to the 
+
+    $ sudo of-vsctl add-br br-ex
+    $ sudo os-vsctl add-port br-ex eth0
+
+The first command creates a new virtual switch, and the second connects the eth0 interface to a virtual port on the switch.  Note that the second command needs to be performed on a console, as it will bring down networking on the host.  If you like, you can run the following commands to disable the layer 3 address on eth0 and instead move it onto the internal port for the virtual switch.  The internal port is created automatically by Open vSwitch and is confusingly named br-ex.  If you execute the following commands in a single bash command, or from a script you can avoid having to access the console.
+
+    $ sudo ifconfig eth0 0.0.0.0
+    $ sudo ifconfig br-ex 192.168.1.2 netmask 255.255.255.0
+
+To make this configuration permanent, create an entry in /etc/network/interfaces:
+
+    allow-br-ex eth0
+    iface eth0 inet manual
+      ovs_bridge br-ex
+      ovs_type OVSPort
+
+    auto br-ex
+    allow-ovs br-ex
+    iface br-ex inet static
+      ovs_type OVSBridge
+      ovs_ports eth0
+      address 192.168.1.2
+      netmask 255.255.255.128
+      gateway 192.168.1.1
+      dns-nameservers 192.168.1.1
+
+The syntax here is pretty obscure, but it performs the equivalent of the two ifconfig commands above.  The br-ex interface (internal port on br-ex) is given the IP configuration that eth0 had, and eth0 is relegated to forwarding packets at the layer 2 level to the virtual switch.
+
+# Creating an external network
+
+The external network is a record inside OpenStack of an existing physical network.  We need to create a Layer 2 network in OpenStack that represents a slice of our external home network.  The `--shared` option means that any tenant can create a port on this network.  The `--router:external=True` means that this network is part of a physical network, and thus exists outside of OpenStack.
 
     $ source env-admin.sh
     $ neutron net-create public-net --shared --router:external=True
