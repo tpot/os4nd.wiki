@@ -13,13 +13,13 @@ This secret needs to be copied to the system that runs Chef.  In the case of our
 
 Let's start creating a random password for the mysql root user and store it in the users data bag:
 
-    $ mkdir -p data_bags/users
+    $ mkdir -p data_bags/user_passwords
     $ python bin/make-pw-databag-item.py mysqlroot > mysqlroot.json
-    $ knife data bag from file -z users mysqlroot.json --secret-file openstack_data_bag_secret
+    $ knife data bag from file -z user_passwords mysqlroot.json --secret-file openstack_data_bag_secret
 
 This command creates a file in the data_bags directory containing the encrypted data:
 
-    $ cat data_bags/users/mysqlroot.json
+    $ cat data_bags/user_passwords/mysqlroot.json
     {
       "id": "mysqlroot",
       "mysqlroot": {
@@ -80,8 +80,6 @@ Here's a list of all data bag entries created during this process:
     data_bags/service_passwords/openstack-network.json
     data_bags/service_passwords/openstack-image.json
     data_bags/service_passwords/openstack-block-storage.json
-    data_bags/users
-    data_bags/users/mysqlroot.json
     data_bags/secrets
     data_bags/secrets/openstack_identity_bootstrap_token.json
     data_bags/secrets/neutron_metadata_secret.json
@@ -95,5 +93,6 @@ Here's a list of all data bag entries created during this process:
     data_bags/db_passwords/nova.json
     data_bags/db_passwords/horizon.json
     data_bags/user_passwords
+    data_bags/user_passwords/mysqlroot.json
     data_bags/user_passwords/guest.json
     data_bags/user_passwords/admin.json
