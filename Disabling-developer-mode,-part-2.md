@@ -1,0 +1,2 @@
+In the second part of disabling developer mode we will add some transport-layer security to the OpenStack service endpoints.  You may have noticed in the previous sections that the Keystone endpoint mentioned in the OS_AUTH_URL environment variable is http and not https.  Enumerating the service catalog will also show that the compute, image, block storage and networking endpoints are similarly only running under http.
+
