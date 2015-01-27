@@ -36,3 +36,64 @@ Repeat this process to create a bunch of passwords for the database users in the
         python bin/make-pw-databag-item.py $user > $user.json
         knife data bag from file -z db_passwords $user.json --secret-file openstack_data_bag_secret
       done
+
+Create a password for the RabbitMQ user,  by default this is called `guest`:
+
+    $ mkdir -p data_bags/user_passwords
+    $ python bin/make-pw-databag-item.py guest > guest.json
+    $ knife data bag from file -z user_passwords guest.json --secret-file openstack_data_bag_secret
+
+Create a bootstrap token for use by the system to create users when there aren't any users to begin with:
+
+    $ mkdir -p data_bags/secrets
+    $ python bin/make-pw-databag-item.py openstack_identity_bootstrap_token > openstack_identity_bootstrap_token.json
+    $ knife data bag from file -z secrets openstack_identity_bootstrap_token.json --secret-file openstack_data_bag_secret
+
+Neutron metadata secret
+
+    $ mkdir -p data_bags/secrets
+    $ python bin/make-pw-databag-item.py neutron_metadata_secret > neutron_metadata_secret.json
+    $ knife data bag from file -z secrets neutron_metadata_secret.json --secret-file openstack_data_bag_secret
+
+Create password for OpenStack admin user.  Make sure to keep a copy of this password as you will need it to access the web interface or use the OpenStack command line tools.
+
+    $ mkdir -p data_bags/user_passwords
+    $ python bin/make-pw-databag-item.py admin > admin.json
+    $ knife data bag from file -z user_passwords admin.json --secret-file openstack_data_bag_secret
+
+Create a set of service passwords that are used for each openstack service to access the other, where necessary:
+
+    $ mkdir -p data_bags/service_passwords
+    $ for service in openstack-image openstack-network openstack-compute openstack-block-storage openstack-ops-database; do
+        python bin/make-pw-databag-item.py $service > $service.json
+        knife data bag from file -z service_passwords $service.json --secret-file openstack_data_bag_secret
+      done
+
+Overview
+
+Here's a list of all data bag entries created during this process:
+
+    $ find data_bags
+    data_bags
+    data_bags/service_passwords
+    data_bags/service_passwords/openstack-compute.json
+    data_bags/service_passwords/openstack-network.json
+    data_bags/service_passwords/openstack-image.json
+    data_bags/service_passwords/openstack-block-storage.json
+    data_bags/users
+    data_bags/users/mysqlroot.json
+    data_bags/secrets
+    data_bags/secrets/openstack_identity_bootstrap_token.json
+    data_bags/secrets/neutron_metadata_secret.json
+    data_bags/db_passwords
+    data_bags/db_passwords/glance.json
+    data_bags/db_passwords/cinder.json
+    data_bags/db_passwords/keystone.json
+    data_bags/db_passwords/ceilometer.json
+    data_bags/db_passwords/neutron.json
+    data_bags/db_passwords/heat.json
+    data_bags/db_passwords/nova.json
+    data_bags/db_passwords/horizon.json
+    data_bags/user_passwords
+    data_bags/user_passwords/guest.json
+    data_bags/user_passwords/admin.json
